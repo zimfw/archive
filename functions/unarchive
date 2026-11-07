@@ -18,9 +18,9 @@ while (( # > 0 )); do
     (*.tar.bz|*.tar.bz2|*.tbz|*.tbz2) tar -xvjf ${1} ;;
     (*.tar.gz|*.tgz) tar -xvzf ${1} ;;
     (*.tar.lzma|*.tlz) tar --lzma --help &>/dev/null && XZ_OPT=-T0 tar --lzma -xvf ${1} \
-      || lzcat ${1} | tar -xvf - ;;
+        || lzcat ${1} | tar -xvf - ;;
     (*.tar.xz|*.txz) tar -J --help &>/dev/null && XZ_OPT=-T0 tar -xvJf ${1} \
-      || xzcat ${1} | tar -xvf - ;;
+        || xzcat ${1} | tar -xvf - ;;
     (*.tar.zst|*.tzst) XZ_OPT=-T0 tar --use-compress-program=unzstd -xvf ${1} ;;
     (*.tar) tar -xvf ${1} ;;
     (*.zip) unzip ${1};;
